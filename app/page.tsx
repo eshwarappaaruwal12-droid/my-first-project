@@ -1,7 +1,15 @@
 /**
- * Temporary token preview for build step 1 QA.
+ * Temporary component + token preview for build steps 1–2 QA.
  * Replaced by the real Home page in step 3 (04 §1).
  */
+import { Mail, Phone } from "lucide-react";
+import { BackBar } from "@/components/layout/BackBar";
+import { Section } from "@/components/layout/Section";
+import { Button } from "@/components/ui/Button";
+import { ButtonPair } from "@/components/ui/ButtonPair";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TextLink } from "@/components/ui/TextLink";
+import { site } from "@/content/site";
 
 const swatches = [
   { name: "base", className: "bg-base" },
@@ -25,18 +33,93 @@ const typeScale = [
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-content px-gutter py-section">
-      <p className="eyebrow text-secondary">Build step 1 · Token preview</p>
-      <h1 className="mt-4 text-display">
-        Property Registration &amp; Documentation Services in Bangalore
-      </h1>
-      <p className="mt-6 max-w-body text-lead text-leaf">Making Property Click.</p>
+    <>
+      <BackBar
+        backHref="/"
+        crumbs={[{ label: "Services", href: "/services" }, { label: "Registration" }]}
+      />
 
-      <section aria-labelledby="colours" className="mt-16">
-        <h2 id="colours" className="text-h3">
-          Colours (placeholder values until doc 02)
-        </h2>
-        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+      <Section labelledBy="preview-title" size="copy">
+        <SectionHeading
+          as="h1"
+          size="display"
+          id="preview-title"
+          eyebrow="Build steps 1–2 · Component preview"
+          title="Property Registration & Documentation Services in Bangalore"
+        />
+        <p className="mt-6 text-center text-lead text-leaf">Making Property Click.</p>
+        <ButtonPair className="mt-10">
+          <Button href="/services" arrow size="lg">
+            Explore our services
+          </Button>
+          <Button href="/contact" variant="secondary" size="lg">
+            Get assistance
+          </Button>
+        </ButtonPair>
+      </Section>
+
+      <Section tone="alt" labelledBy="buttons-title">
+        <SectionHeading
+          id="buttons-title"
+          title="Buttons & links"
+          description="Primary, Secondary and Accent, at two sizes. Hover darkens the fill; press scales to 0.98."
+        />
+        <div className="mt-12 flex flex-col items-center gap-6">
+          <ButtonPair>
+            <Button arrow>Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="accent">Accent</Button>
+            <Button disabled>Disabled</Button>
+          </ButtonPair>
+          <ButtonPair>
+            <Button href={site.phone.href} variant="secondary" icon={<Phone />}>
+              {site.phone.display}
+            </Button>
+            <Button href={`mailto:${site.email}`} variant="secondary" icon={<Mail />}>
+              {site.email}
+            </Button>
+          </ButtonPair>
+          <div className="flex flex-wrap justify-center gap-x-8">
+            <TextLink href="/about">Know more about ARTH</TextLink>
+            <TextLink href="#why">Why choose ARTH?</TextLink>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="inverse" labelledBy="dark-title">
+        <SectionHeading
+          id="dark-title"
+          tone="dark"
+          eyebrow="On-dark variants"
+          title="Need Help With Property Registration in Bangalore?"
+          description="Buttons and links on Forest backgrounds."
+        />
+        <ButtonPair className="mt-10">
+          <Button tone="dark" arrow>
+            Talk to our team
+          </Button>
+          <Button tone="dark" variant="secondary">
+            Call us
+          </Button>
+          <Button tone="dark" variant="accent">
+            Accent
+          </Button>
+        </ButtonPair>
+        <div className="mt-6 flex justify-center">
+          <TextLink href="/faqs" tone="dark">
+            View all FAQs
+          </TextLink>
+        </div>
+      </Section>
+
+      <Section labelledBy="tokens-title">
+        <SectionHeading
+          id="tokens-title"
+          align="start"
+          title="Tokens"
+          description="Placeholder values until doc 02 arrives."
+        />
+        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
           {swatches.map((s) => (
             <li key={s.name} className="text-small">
               <div className={`h-20 rounded-lg border border-border ${s.className}`} />
@@ -44,13 +127,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="type" className="mt-16">
-        <h2 id="type" className="text-h3">
-          Type scale
-        </h2>
-        <ul className="mt-6 space-y-6">
+        <ul className="mt-12 space-y-6">
           {typeScale.map((t) => (
             <li key={t.name} className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-baseline">
               <span className="eyebrow text-secondary">{t.name}</span>
@@ -58,25 +135,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="surfaces" className="mt-16">
-        <h2 id="surfaces" className="text-h3">
-          Surfaces &amp; radius
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl bg-card p-8 shadow-card transition-[translate,box-shadow] duration-base ease-out hover:-translate-y-1 hover:shadow-hover">
-            <p className="font-heading text-h3">Card · rounded-xl</p>
-            <p className="mt-2 text-secondary">Hover lifts −4px with the hover shadow.</p>
-          </div>
-          <div className="rounded-xl bg-inverse p-8 text-on-inverse">
-            <p className="eyebrow text-accent">Our Belief</p>
-            <p className="mt-2 font-heading text-h3">
-              “Every property holds a dream. Every dream deserves a simpler journey.”
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }

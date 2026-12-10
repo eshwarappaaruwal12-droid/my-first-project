@@ -20,6 +20,10 @@ export const site = {
   city: "Bengaluru",
   // TODO(03 §9): full street address for the Contact page and JSON-LD.
   address: "Bengaluru, Karnataka, India",
+  copyrightYear: 2026,
+  /* COPY: draft. Replace with the disclaimer from doc 03 §5. */
+  disclaimer:
+    "ARTH Project is an independent service provider and is not affiliated with any government department. Government fees, approvals and timelines are decided by the relevant authorities.",
 } as const;
 
 export const pageTitle = (page: string) => `${page} | ${site.titleSuffix}`;

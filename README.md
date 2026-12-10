@@ -4,7 +4,7 @@ Marketing site for ARTH, which offers property documentation services in Bengalu
 
 ## Status
 
-Build step 1 (setup, tokens, fonts, global styles) is done. The Home route currently shows a **token preview** page. The real Home page replaces it in step 3.
+Build steps 1 (setup, tokens, fonts, global styles) and 2 (core components) are done. The Home route currently shows a **component preview** page. The real Home page replaces it in step 3.
 
 > **Design tokens are placeholders.** Doc `02` (brand tokens) has not been supplied yet. Every colour, radius, shadow and type size in `app/globals.css` is marked `placeholder`. When `02` arrives, change the values there (and the motion values in `lib/motion.ts`). The token names stay the same, so no component needs to change.
 
@@ -34,7 +34,11 @@ app/globals.css   Design tokens (@theme) and base styles
 app/layout.tsx    Fonts (Onest, Inter), metadata and the skip link
 lib/motion.ts     Motion durations and easings for motion/react
 lib/utils.ts      cn() class helper
-content/site.ts   Contact details, URLs and the page title pattern
+content/site.ts   Contact details, URLs, the page title pattern and the footer disclaimer
+content/navigation.ts  Nav, footer and legal links
+content/services.ts    The five services (names, slugs, template)
+components/layout/  Container, Section, SiteNav, SiteFooter, BackBar, ChatPill
+components/ui/      Button, TextLink, ButtonPair, SectionHeading, Logo
 brand/            Source logo and mascot files (see brand/README.md)
 public/brand/     Optimised copies that the site serves
 ```
@@ -44,5 +48,5 @@ public/brand/     Optimised copies that the site serves
 - Use semantic utilities: `bg-base`, `bg-alt`, `bg-card`, `bg-inverse`, `text-primary`, `text-secondary`, `text-on-inverse`, `bg-brand`, `bg-accent`, `rounded-xl` and so on.
 - Tailwind's default colour palette is switched off, so only brand colours exist. Never use arbitrary hex values such as `bg-[#…]`.
 - Type: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-lead`, `text-body`, `text-small` and the `eyebrow` utility.
-- Layout: `max-w-content`, `max-w-hero`, `max-w-copy`, `max-w-body`, `max-w-prose`, `max-w-form`, `px-gutter` and `py-section`.
+- Layout: `max-w-content`, `max-w-hero`, `max-w-copy`, `max-w-body`, `max-w-article`, `max-w-form`, `px-gutter` and `py-section`.
 - Motion: `duration-fast`, `duration-base`, `duration-medium` and the other named durations, plus `ease-out` and `ease-in-out`.

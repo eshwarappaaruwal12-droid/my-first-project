@@ -43,6 +43,7 @@
   --color-brand-hover: var(--color-forest-deep);
   --color-accent: var(--color-spring); /* accent button, wordmark */
   --color-accent-hover: var(--color-spring-deep);
+  --color-on-accent: var(--color-forest); /* text on Spring Green */
   --color-focus: var(--color-spring); /* 2px focus ring (06) */
   --color-border: var(--color-line);
 
@@ -69,6 +70,9 @@
   --text-body--line-height: 1.6;
   --text-small: 0.9375rem;
   --text-small--line-height: 1.5;
+  --text-wordmark: clamp(6rem, 1rem + 24vw, 22rem); /* giant footer "ARTH" */
+  --text-wordmark--line-height: 0.8;
+  --text-wordmark--letter-spacing: -0.04em;
   --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.3;
   --text-eyebrow--letter-spacing: 0.08em;
@@ -86,7 +90,7 @@
   --container-hero: 61.25rem; /* 980px hero visual (04) */
   --container-copy: 56.25rem; /* 900px hero copy block (04 §1) */
   --container-body: 45rem; /* 720px hero body (04 §1) */
-  --container-prose: 42.5rem; /* 680px blog article (04 §8) */
+  --container-article: 42.5rem; /* 680px blog article (04 §8) */
   --container-form: 40rem; /* 640px enquiry card (04 §9) */
   --spacing-section: clamp(4rem, 2.6rem + 6vw, 8rem); /* vertical band padding */
   --spacing-gutter: clamp(1rem, 0.5rem + 2.2vw, 2rem); /* page side padding */
@@ -106,6 +110,24 @@
   --duration-slow: 300ms;
   --duration-enter: 500ms;
   --duration-image: 600ms;
+
+  /* Chat pill: fades/slides in once, 2s after load (06). */
+  --animate-chat-in: chat-in 400ms var(--ease-out) 2s both;
+  /* Online dot: soft opacity-only pulse (06). */
+  --animate-pulse-soft: pulse-soft 2.4s var(--ease-in-out) infinite;
+
+  @keyframes chat-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  @keyframes pulse-soft {
+    50% {
+      opacity: 0.35;
+    }
+  }
 }
 
 /*

@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Onest } from "next/font/google";
 import { site } from "@/content/site";
+import { ChatPill } from "@/components/layout/ChatPill";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteNav } from "@/components/layout/SiteNav";
 import "./globals.css";
 
 const onest = Onest({
@@ -44,11 +47,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#content" className="skip-link">
           Skip to content
         </a>
-        {/* Step 2: <SiteNav /> */}
-        <main id="content" className="flex-1">
+        <SiteNav />
+        <main id="content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
-        {/* Step 2: <SiteFooter /> and <ChatPill /> */}
+        <SiteFooter />
+        <ChatPill />
       </body>
     </html>
   );
