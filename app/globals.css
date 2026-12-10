@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/*
+ * ARTH design tokens.
+ *
+ * TODO(02): every value below marked "placeholder" is a stand-in until
+ * doc 02 (brand tokens) is supplied. Names follow the specs (04, 06, 07)
+ * so swapping values later doesn't touch any component.
+ *
+ * Rule (07): components use these semantic utilities only
+ * (bg-base, bg-alt, text-primary, rounded-xl ...). No bg-[#...] in className.
+ */
+
+@theme {
+  /* Reset Tailwind's default palette so only brand colours exist. */
+  --color-*: initial;
+
+  /* ---- Brand palette (placeholder hex values) ---- */
+  --color-forest: #1f3d2b; /* placeholder: main brand colour */
+  --color-forest-deep: #16301f; /* placeholder: Forest ~6% darker, button hover */
+  --color-leaf: #3f7a4f; /* placeholder: Leaf Green, taglines */
+  --color-spring: #8fd694; /* placeholder: Spring Green, accents, focus ring */
+  --color-spring-deep: #7cc882; /* placeholder: Spring Green hover */
+  --color-ivory: #faf7f0; /* placeholder: page base */
+  --color-ivory-alt: #f2eee4; /* placeholder: alternate band */
+  --color-white: #ffffff;
+  --color-ink: #17211b; /* placeholder: body text on ivory */
+  --color-ink-muted: #4f5b53; /* placeholder: secondary text */
+  --color-line: #e2ddd1; /* placeholder: borders / dividers */
+  --color-error: #b3261e; /* placeholder */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* ---- Semantic colours (what components should use) ---- */
+  --color-base: var(--color-ivory); /* bg-base */
+  --color-alt: var(--color-ivory-alt); /* bg-alt */
+  --color-card: var(--color-white); /* bg-card */
+  --color-inverse: var(--color-forest); /* bg-inverse (Forest sections, footer) */
+  --color-primary: var(--color-ink); /* text-primary */
+  --color-secondary: var(--color-ink-muted); /* text-secondary */
+  --color-on-inverse: var(--color-ivory); /* text on Forest */
+  --color-brand: var(--color-forest); /* primary buttons, links */
+  --color-brand-hover: var(--color-forest-deep);
+  --color-accent: var(--color-spring); /* accent button, wordmark */
+  --color-accent-hover: var(--color-spring-deep);
+  --color-focus: var(--color-spring); /* 2px focus ring (06) */
+  --color-border: var(--color-line);
+
+  /* ---- Typography ---- */
+  --font-heading: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+
+  /* Type scale (placeholder sizes; fluid between 375px and 1440px) */
+  --text-display: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.08em;
+
+  /* ---- Radius (placeholder) ---- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem; /* hero visual, service rows */
+  --radius-pill: 999px;
+
+  /* ---- Layout ---- */
+  --container-content: 75rem; /* 1200px page container (placeholder) */
+  --container-row: 68.75rem; /* 1100px ServiceRow (04 §2) */
+  --container-hero: 61.25rem; /* 980px hero visual (04) */
+  --container-copy: 56.25rem; /* 900px hero copy block (04 §1) */
+  --container-body: 45rem; /* 720px hero body (04 §1) */
+  --container-prose: 42.5rem; /* 680px blog article (04 §8) */
+  --container-form: 40rem; /* 640px enquiry card (04 §9) */
+  --spacing-section: clamp(4rem, 2.6rem + 6vw, 8rem); /* vertical band padding */
+  --spacing-gutter: clamp(1rem, 0.5rem + 2.2vw, 2rem); /* page side padding */
+  --spacing-touch: 2.75rem; /* 44px min touch target (07) */
+
+  /* ---- Elevation (placeholder) ---- */
+  --shadow-card: 0 1px 2px rgb(23 33 27 / 0.06);
+  --shadow-hover: 0 12px 32px -12px rgb(23 33 27 / 0.18);
+
+  /* ---- Motion (06) ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-press: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-medium: 250ms;
+  --duration-slow: 300ms;
+  --duration-enter: 500ms;
+  --duration-image: 600ms;
+}
+
+/*
+ * The same motion values for JS (motion/react) live in lib/motion.ts.
+ * Keep the two in sync.
+ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-spring);
+    color: var(--color-forest);
+  }
+
+  /* Focus (06): 2px Spring Green ring, 2px offset, no animation. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Reduced motion first (06 §Global rules 1). */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Skip-to-content link (07 §Accessibility). */
+  .skip-link {
+    position: absolute;
+    left: var(--spacing-gutter);
+    top: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-forest);
+    color: var(--color-ivory);
+    font-weight: 500;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Named durations from the motion tokens: duration-fast, duration-base ... */
+@utility duration-* {
+  transition-duration: --value(--duration-*);
+}

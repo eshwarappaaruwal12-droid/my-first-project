@@ -1,67 +1,48 @@
-# my-first-project
+# ARTH website
 
-A simple, responsive personal website built with plain **HTML, CSS and JavaScript**. It has no frameworks and no build step.
+Marketing site for ARTH, which offers property documentation services in Bengaluru. Built with Next.js (App Router, TypeScript strict), Tailwind CSS v4 and Motion. The site deploys to Vercel.
 
-## Pages
+## Status
 
-| Page | File | What it contains |
-| --- | --- | --- |
-| Home | `index.html` | Intro hero section with call-to-action buttons and a "What I do" card grid |
-| About | `about.html` | Short bio, avatar, skills list and an experience timeline |
-| Contact | `contact.html` | Contact form layout (name, email, subject, message) with client-side validation |
+Build step 1 (setup, tokens, fonts, global styles) is done. The Home route currently shows a **token preview** page. The real Home page replaces it in step 3.
 
-### Features
+> **Design tokens are placeholders.** Doc `02` (brand tokens) has not been supplied yet. Every colour, radius, shadow and type size in `app/globals.css` is marked `placeholder`. When `02` arrives, change the values there (and the motion values in `lib/motion.ts`). The token names stay the same, so no component needs to change.
 
-- **Responsive layout:** the CSS grid and flexbox layout adapts to phones, tablets and desktops. Below 720px the navigation collapses into a hamburger menu, and the form and About layout switch to a single column.
-- **Accessible:** semantic HTML, a skip link, labelled form fields, `aria-current` on the active nav link, `aria-invalid` and live regions for form errors, visible focus styles, and support for reduced motion.
-- **Dark mode:** follows the operating system's `prefers-color-scheme` setting.
-- **Form validation:** the name, email and message fields are required, the email must be valid, and the message must be at least 10 characters long. The form is **layout only**: it has no backend, so a valid submission shows a confirmation message and resets the form.
-
-## Project structure
-
-```
-.
-├── index.html          # Home page
-├── about.html          # About page
-├── contact.html        # Contact form page
-├── css/
-│   └── styles.css      # All styles (design tokens, layout, responsive rules)
-├── js/
-│   └── main.js         # Nav toggle, footer year, form validation
-├── tests/
-│   ├── validation.test.js  # Unit tests for the validation functions
-│   └── pages.test.js       # Structural checks on the HTML/CSS
-├── server.js           # Tiny static file server for local development
-└── package.json
-```
-
-## Running the site
-
-**Option 1: open the file directly.** Double-click `index.html` or open it in any browser. Everything works without a server.
-
-**Option 2: use the local dev server** (requires [Node.js](https://nodejs.org/) 18 or newer):
+## Getting started
 
 ```bash
-npm start
+npm install
+npm run dev
 ```
 
-Then visit <http://localhost:8080>. To use a different port, run `PORT=3000 npm start`.
+Then open <http://localhost:3000>.
 
-You don't need to run `npm install` because the project has no dependencies.
+| Script                            | What it does                                   |
+| --------------------------------- | ---------------------------------------------- |
+| `npm run dev`                     | Starts the dev server                          |
+| `npm run build`                   | Creates a production build                     |
+| `npm run lint`                    | Runs ESLint                                    |
+| `npm run typecheck`               | Generates route types and runs `tsc`           |
+| `npm run format` / `format:check` | Runs Prettier (it also sorts Tailwind classes) |
 
-## Running the tests
+Copy `.env.example` to `.env.local` before working on the enquiry form.
 
-```bash
-npm test
+## Where things live
+
+```
+app/globals.css   Design tokens (@theme) and base styles
+app/layout.tsx    Fonts (Onest, Inter), metadata and the skip link
+lib/motion.ts     Motion durations and easings for motion/react
+lib/utils.ts      cn() class helper
+content/site.ts   Contact details, URLs and the page title pattern
+brand/            Source logo and mascot files (see brand/README.md)
+public/brand/     Optimised copies that the site serves
 ```
 
-The tests use Node's built-in test runner (`node --test`), so you don't need to install anything. They cover:
+## Token rules
 
-- **Validation logic** (`tests/validation.test.js`): email checks, required fields, whitespace-only input and the minimum message length.
-- **Page structure** (`tests/pages.test.js`): each page has a doctype, `lang`, a viewport meta tag, a title and exactly one `<h1>`; it links to the shared CSS and JS; the navigation reaches every page and marks the current one; no local links are broken; the contact form fields are labelled and required; and the stylesheet includes the responsive breakpoints.
-
-## Customising
-
-- Replace "Your Name", "Your City" and the placeholder text in the HTML files with your own details.
-- Change the colours and spacing in the `:root` design tokens at the top of `css/styles.css`.
-- To make the contact form actually send messages, set an `action` on the `<form>` that points to a form service or your own backend. Then update the submit handler in `js/main.js` so it sends the data instead of only showing the confirmation.
+- Use semantic utilities: `bg-base`, `bg-alt`, `bg-card`, `bg-inverse`, `text-primary`, `text-secondary`, `text-on-inverse`, `bg-brand`, `bg-accent`, `rounded-xl` and so on.
+- Tailwind's default colour palette is switched off, so only brand colours exist. Never use arbitrary hex values such as `bg-[#…]`.
+- Type: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-lead`, `text-body`, `text-small` and the `eyebrow` utility.
+- Layout: `max-w-content`, `max-w-hero`, `max-w-copy`, `max-w-body`, `max-w-prose`, `max-w-form`, `px-gutter` and `py-section`.
+- Motion: `duration-fast`, `duration-base`, `duration-medium` and the other named durations, plus `ease-out` and `ease-in-out`.
