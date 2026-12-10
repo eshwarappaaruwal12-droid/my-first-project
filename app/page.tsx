@@ -1,141 +1,138 @@
-/**
- * Temporary component + token preview for build steps 1–2 QA.
- * Replaced by the real Home page in step 3 (04 §1).
- */
-import { Mail, Phone } from "lucide-react";
-import { BackBar } from "@/components/layout/BackBar";
+import type { Metadata } from "next";
+import { AudienceList } from "@/components/blocks/AudienceList";
+import { BeliefQuote } from "@/components/blocks/BeliefQuote";
+import { CtaBand } from "@/components/blocks/CtaBand";
+import { Hero } from "@/components/blocks/Hero";
+import { ServiceCardRow } from "@/components/blocks/ServiceCards";
+import { StatRow } from "@/components/blocks/StatRow";
+import { TestimonialMarquee } from "@/components/blocks/TestimonialMarquee";
+import { UspGrid } from "@/components/blocks/UspGrid";
 import { Section } from "@/components/layout/Section";
+import { MascotVisual } from "@/components/motion/MascotVisual";
 import { Button } from "@/components/ui/Button";
 import { ButtonPair } from "@/components/ui/ButtonPair";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
+import { audiences } from "@/content/audiences";
+import { faqs, homeFaqIds } from "@/content/faqs";
+import { belief, homeAbout, homeAudiences, homeHero, homeServices, stats } from "@/content/home";
+import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { testimonials } from "@/content/testimonials";
 
-const swatches = [
-  { name: "base", className: "bg-base" },
-  { name: "alt", className: "bg-alt" },
-  { name: "card", className: "bg-card" },
-  { name: "inverse (Forest)", className: "bg-inverse" },
-  { name: "leaf", className: "bg-leaf" },
-  { name: "accent (Spring)", className: "bg-accent" },
-  { name: "border", className: "bg-border" },
-];
+export const metadata: Metadata = {
+  title: { absolute: `${homeHero.title} | ${site.name}` },
+  description:
+    "Property registration, document retrieval, building plan approval, property tax and e-Khata help in Bengaluru, coordinated by one accountable team.",
+  alternates: { canonical: "/" },
+};
 
-const typeScale = [
-  { name: "display", className: "font-heading text-display" },
-  { name: "h1", className: "font-heading text-h1" },
-  { name: "h2", className: "font-heading text-h2" },
-  { name: "h3", className: "font-heading text-h3" },
-  { name: "lead", className: "text-lead text-leaf" },
-  { name: "body", className: "text-body" },
-  { name: "small", className: "text-small text-secondary" },
-];
+const homeFaqs = homeFaqIds
+  .map((id) => faqs.find((f) => f.id === id))
+  .filter((f) => f !== undefined);
 
 export default function Home() {
   return (
     <>
-      <BackBar
-        backHref="/"
-        crumbs={[{ label: "Services", href: "/services" }, { label: "Registration" }]}
+      {/* 1. Hero */}
+      <Hero
+        eyebrow={homeHero.eyebrow}
+        title={homeHero.title}
+        tagline={homeHero.tagline}
+        body={homeHero.body}
+        actions={
+          <ButtonPair>
+            <Button href={homeHero.primary.href} size="lg" arrow>
+              {homeHero.primary.label}
+            </Button>
+            <Button href={homeHero.secondary.href} variant="secondary" size="lg">
+              {homeHero.secondary.label}
+            </Button>
+          </ButtonPair>
+        }
+        visual={<MascotVisual pose="idle" wave priority />}
       />
 
-      <Section labelledBy="preview-title" size="copy">
-        <SectionHeading
-          as="h1"
-          size="display"
-          id="preview-title"
-          eyebrow="Build steps 1–2 · Component preview"
-          title="Property Registration & Documentation Services in Bangalore"
-        />
-        <p className="mt-6 text-center text-lead text-leaf">Making Property Click.</p>
-        <ButtonPair className="mt-10">
-          <Button href="/services" arrow size="lg">
-            Explore our services
-          </Button>
-          <Button href="/contact" variant="secondary" size="lg">
-            Get assistance
-          </Button>
-        </ButtonPair>
+      {/* 2. About ARTH */}
+      <Section tone="alt" labelledBy="about-title">
+        <SectionHeading id="about-title" title={homeAbout.title} description={homeAbout.body} />
+        <div className="mt-6 flex flex-wrap justify-center gap-x-8">
+          {homeAbout.links.map((link) => (
+            <TextLink key={link.href} href={link.href}>
+              {link.label}
+            </TextLink>
+          ))}
+        </div>
+        <StatRow stats={stats} className="mx-auto mt-14 max-w-copy" />
       </Section>
 
-      <Section tone="alt" labelledBy="buttons-title">
+      {/* 3. Our services */}
+      <Section labelledBy="services-title">
         <SectionHeading
-          id="buttons-title"
-          title="Buttons & links"
-          description="Primary, Secondary and Accent, at two sizes. Hover darkens the fill; press scales to 0.98."
+          id="services-title"
+          title={homeServices.title}
+          description={homeServices.description}
         />
-        <div className="mt-12 flex flex-col items-center gap-6">
-          <ButtonPair>
-            <Button arrow>Primary</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="accent">Accent</Button>
-            <Button disabled>Disabled</Button>
-          </ButtonPair>
-          <ButtonPair>
-            <Button href={site.phone.href} variant="secondary" icon={<Phone />}>
-              {site.phone.display}
-            </Button>
-            <Button href={`mailto:${site.email}`} variant="secondary" icon={<Mail />}>
-              {site.email}
-            </Button>
-          </ButtonPair>
-          <div className="flex flex-wrap justify-center gap-x-8">
-            <TextLink href="/about">Know more about ARTH</TextLink>
-            <TextLink href="#why">Why choose ARTH?</TextLink>
+        <div className="mt-12">
+          <ServiceCardRow services={services} />
+        </div>
+        <div className="mt-12 flex justify-center">
+          <Button href={homeServices.cta.href} variant="secondary" size="lg">
+            {homeServices.cta.label}
+          </Button>
+        </div>
+      </Section>
+
+      {/* 4. Who we serve */}
+      <Section tone="alt" labelledBy="audiences-title">
+        <SectionHeading id="audiences-title" title={homeAudiences.title} align="start" />
+        <div className="mt-10">
+          <AudienceList audiences={audiences} />
+        </div>
+        <div className="mt-6">
+          <TextLink href={homeAudiences.link.href}>{homeAudiences.link.label}</TextLink>
+        </div>
+      </Section>
+
+      {/* 5. Why choose ARTH */}
+      <Section id="why" labelledBy="why-title" size="row">
+        <SectionHeading id="why-title" title="Why Choose ARTH?" />
+        <div className="mt-12">
+          <UspGrid />
+        </div>
+      </Section>
+
+      {/* 6. Testimonials: full-bleed, so not wrapped in <Section> */}
+      <section aria-labelledby="testimonials-title" className="bg-base pb-section">
+        <TestimonialMarquee
+          title="What Our Clients Say"
+          titleId="testimonials-title"
+          items={testimonials}
+        />
+      </section>
+
+      {/* 7. Our belief */}
+      <BeliefQuote
+        id="belief"
+        eyebrow={belief.eyebrow}
+        quote={belief.quote}
+        attribution={belief.attribution}
+      />
+
+      {/* 8. FAQs */}
+      <Section labelledBy="faqs-title" size="row">
+        <SectionHeading id="faqs-title" title="Frequently Asked Questions" />
+        <div className="mx-auto mt-12 max-w-copy">
+          <FaqAccordion items={homeFaqs} />
+          <div className="mt-6 flex justify-center">
+            <TextLink href="/faqs">View all FAQs</TextLink>
           </div>
         </div>
       </Section>
 
-      <Section tone="inverse" labelledBy="dark-title">
-        <SectionHeading
-          id="dark-title"
-          tone="dark"
-          eyebrow="On-dark variants"
-          title="Need Help With Property Registration in Bangalore?"
-          description="Buttons and links on Forest backgrounds."
-        />
-        <ButtonPair className="mt-10">
-          <Button tone="dark" arrow>
-            Talk to our team
-          </Button>
-          <Button tone="dark" variant="secondary">
-            Call us
-          </Button>
-          <Button tone="dark" variant="accent">
-            Accent
-          </Button>
-        </ButtonPair>
-        <div className="mt-6 flex justify-center">
-          <TextLink href="/faqs" tone="dark">
-            View all FAQs
-          </TextLink>
-        </div>
-      </Section>
-
-      <Section labelledBy="tokens-title">
-        <SectionHeading
-          id="tokens-title"
-          align="start"
-          title="Tokens"
-          description="Placeholder values until doc 02 arrives."
-        />
-        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
-          {swatches.map((s) => (
-            <li key={s.name} className="text-small">
-              <div className={`h-20 rounded-lg border border-border ${s.className}`} />
-              <span className="mt-2 block text-secondary">{s.name}</span>
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-12 space-y-6">
-          {typeScale.map((t) => (
-            <li key={t.name} className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-baseline">
-              <span className="eyebrow text-secondary">{t.name}</span>
-              <span className={t.className}>Simplifying property paperwork</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {/* 9. CTA band */}
+      <CtaBand showContact />
     </>
   );
 }

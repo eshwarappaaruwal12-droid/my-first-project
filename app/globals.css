@@ -116,6 +116,48 @@
   /* Online dot: soft opacity-only pulse (06). */
   --animate-pulse-soft: pulse-soft 2.4s var(--ease-in-out) infinite;
 
+  /* Mascot (06 §Mascot choreography): fade + rise 24px after the hero
+     text, then a 4px float on a 4s loop. Never rotate/squash/stretch. */
+  --animate-mascot-in: mascot-in 700ms var(--ease-out) 250ms both;
+  --animate-float: float 4s var(--ease-in-out) 950ms infinite;
+  /* One wave: the wave pose shows first, then cross-fades to idle. */
+  --animate-wave-out: fade-out 400ms var(--ease-in-out) 2.2s both;
+  --animate-idle-in: fade-in 400ms var(--ease-in-out) 2.2s both;
+  /* Testimonial marquee: ~30px/s. 80s is the no-JS default; JS sets the
+     real duration inline from the track width. */
+  --animate-marquee: marquee 80s linear infinite;
+
+  @keyframes mascot-in {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+
+  @keyframes float {
+    50% {
+      translate: 0 -4px;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
   @keyframes chat-in {
     from {
       opacity: 0;

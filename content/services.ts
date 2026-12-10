@@ -12,6 +12,10 @@ export type Service = {
   /** Short label for footer, pills and breadcrumbs. */
   shortName: string;
   template: ServiceTemplate;
+  /** One or two lines for the Home page cards. COPY: draft (pull from Figma). */
+  summary: string;
+  /** Link label on cards, e.g. "Explore Registration". */
+  exploreLabel: string;
 };
 
 export const services = [
@@ -21,6 +25,9 @@ export const services = [
     name: "Property Registration",
     shortName: "Registration",
     template: "long",
+    summary:
+      "Sale Deed, Gift Deed and other registrations, with Sub-Registrar Office coordination.",
+    exploreLabel: "Explore Registration",
   },
   {
     slug: "get-documents",
@@ -28,6 +35,8 @@ export const services = [
     name: "Get Documents",
     shortName: "Get Documents",
     template: "long",
+    summary: "Certified Copies, Encumbrance Certificates and Revenue Records, retrieved for you.",
+    exploreLabel: "Explore Get Documents",
   },
   {
     slug: "building-plan-approval",
@@ -35,6 +44,8 @@ export const services = [
     name: "Building Plan Approval",
     shortName: "Building Approvals",
     template: "short",
+    summary: "Approval documents, applications and follow-ups with the relevant authorities.",
+    exploreLabel: "Explore Approvals",
   },
   {
     slug: "property-tax",
@@ -42,6 +53,8 @@ export const services = [
     name: "Property Tax",
     shortName: "Property Tax",
     template: "short",
+    summary: "Property tax payments, receipts and related record requirements.",
+    exploreLabel: "Explore Property Tax",
   },
   {
     slug: "e-khata",
@@ -49,6 +62,8 @@ export const services = [
     name: "e-Khata",
     shortName: "e-Khata",
     template: "short",
+    summary: "e-Khata applications, Khata transfers and property record updates.",
+    exploreLabel: "Explore e-Khata",
   },
 ] as const satisfies readonly Service[];
 
