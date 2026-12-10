@@ -4,7 +4,7 @@ Marketing site for ARTH, which offers property documentation services in Bengalu
 
 ## Status
 
-Build steps 1 (setup, tokens, fonts, global styles), 2 (core components) and 3 (Home page) are done.
+Build steps 1 (setup, tokens, fonts, global styles), 2 (core components), 3 (Home page) and 4 (Services overview) are done.
 
 > **Design tokens are placeholders.** Doc `02` (brand tokens) has not been supplied yet. Every colour, radius, shadow and type size in `app/globals.css` is marked `placeholder`. When `02` arrives, change the values there (and the motion values in `lib/motion.ts`). The token names stay the same, so no component needs to change.
 
@@ -39,7 +39,7 @@ content/navigation.ts  Nav, footer and legal links
 content/services.ts    The five services (names, slugs, template)
 components/layout/  Container, Section, SiteNav, SiteFooter, BackBar, ChatPill
 components/ui/      Button, TextLink, ButtonPair, SectionHeading, Logo, FaqAccordion
-components/blocks/  Hero, StatRow, ServiceCards, AudienceList, UspGrid, TestimonialMarquee, BeliefQuote, CtaBand
+components/blocks/  Hero, StatRow, ServiceCards, ServiceRow, ProcessSteps, AudienceList, UspGrid, TestimonialMarquee, BeliefQuote, CtaBand
 components/motion/  MascotVisual (CSS-only mascot motion)
 lib/brand.ts        Finds mascot files in public/brand at build time
 brand/            Source logo and mascot files (see brand/README.md)

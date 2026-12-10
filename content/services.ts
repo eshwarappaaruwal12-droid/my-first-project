@@ -16,6 +16,8 @@ export type Service = {
   summary: string;
   /** Link label on cards, e.g. "Explore Registration". */
   exploreLabel: string;
+  /** Full description for the Services overview rows (from Figma, 04 §2). */
+  description: string;
 };
 
 export const services = [
@@ -28,6 +30,8 @@ export const services = [
     summary:
       "Sale Deed, Gift Deed and other registrations, with Sub-Registrar Office coordination.",
     exploreLabel: "Explore Registration",
+    description:
+      "Get help with Sale Deed, Gift Deed and other property registrations, including documentation and Sub-Registrar Office coordination.",
   },
   {
     slug: "get-documents",
@@ -37,6 +41,8 @@ export const services = [
     template: "long",
     summary: "Certified Copies, Encumbrance Certificates and Revenue Records, retrieved for you.",
     exploreLabel: "Explore Get Documents",
+    description:
+      "Retrieve Certified Copies, Encumbrance Certificates (EC) and Revenue Records with assistance in document requests and office follow-ups.",
   },
   {
     slug: "building-plan-approval",
@@ -46,6 +52,8 @@ export const services = [
     template: "short",
     summary: "Approval documents, applications and follow-ups with the relevant authorities.",
     exploreLabel: "Explore Approvals",
+    description:
+      "Get assistance with building plan approvals in Bangalore, from required documentation to application coordination and follow-ups.",
   },
   {
     slug: "property-tax",
@@ -55,6 +63,8 @@ export const services = [
     template: "short",
     summary: "Property tax payments, receipts and related record requirements.",
     exploreLabel: "Explore Property Tax",
+    description:
+      "Simplify property tax payments, download receipts and manage related property tax documentation with ARTH.",
   },
   {
     slug: "e-khata",
@@ -64,6 +74,8 @@ export const services = [
     template: "short",
     summary: "e-Khata applications, Khata transfers and property record updates.",
     exploreLabel: "Explore e-Khata",
+    description:
+      "Get assistance with e-Khata applications, Khata Transfers and property record updates through documentation and government office coordination.",
   },
 ] as const satisfies readonly Service[];
 

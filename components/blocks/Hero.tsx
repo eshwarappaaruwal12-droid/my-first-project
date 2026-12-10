@@ -12,6 +12,7 @@ export function Hero({
   tagline,
   body,
   actions,
+  meta,
   visual,
   titleSize = "display",
 }: {
@@ -20,6 +21,8 @@ export function Hero({
   tagline?: ReactNode;
   body?: ReactNode;
   actions?: ReactNode;
+  /** Extra line under the actions, e.g. the keyword strip on /services. */
+  meta?: ReactNode;
   visual?: ReactNode;
   titleSize?: "display" | "h1";
 }) {
@@ -36,6 +39,7 @@ export function Hero({
         {tagline ? <p className="mt-5 text-lead font-medium text-leaf">{tagline}</p> : null}
         {body ? <p className="mx-auto mt-5 max-w-body text-body text-secondary">{body}</p> : null}
         {actions ? <div className="mt-9">{actions}</div> : null}
+        {meta ? <div className="mt-9">{meta}</div> : null}
       </Container>
       {visual ? (
         <Container size="hero" className="mt-14 md:mt-16">

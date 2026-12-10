@@ -268,3 +268,34 @@
 @utility duration-* {
   transition-duration: --value(--duration-*);
 }
+
+/*
+ * Process steps (06): each step's top line fills left→right, in order,
+ * tied to scroll progress through the list. Progressive enhancement: only
+ * where scroll-driven animations exist and motion is allowed.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .process-steps {
+      view-timeline-name: --process;
+      view-timeline-axis: block;
+    }
+
+    .process-fill {
+      animation: process-fill linear both;
+      animation-timeline: --process;
+      /* Split cover 10%→50% into equal slices, one per step, in order. */
+      animation-range-start: cover calc(var(--step-index) / var(--step-count) * 40% + 10%);
+      animation-range-end: cover calc((var(--step-index) + 1) / var(--step-count) * 40% + 10%);
+    }
+  }
+}
+
+@keyframes process-fill {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
