@@ -127,6 +127,16 @@
      real duration inline from the track width. */
   --animate-marquee: marquee 80s linear infinite;
 
+  /* Form success card: fade + scale 0.96 → 1 (06). */
+  --animate-success-in: success-in 300ms var(--ease-out) both;
+
+  @keyframes success-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
   @keyframes mascot-in {
     from {
       opacity: 0;
@@ -297,5 +307,26 @@
   }
   to {
     scale: 1 1;
+  }
+}
+
+/*
+ * Contact mascot (06): peeks from behind the form card's edge
+ * (translateX 24px → 0) as the form scrolls into view.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mascot-peek {
+      animation: peek-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+}
+
+@keyframes peek-in {
+  from {
+    translate: 24px 0;
+    opacity: 0;
   }
 }

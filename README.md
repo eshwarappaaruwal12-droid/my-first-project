@@ -4,7 +4,7 @@ Marketing site for ARTH, which offers property documentation services in Bengalu
 
 ## Status
 
-Build steps 1 (setup, tokens, fonts, global styles), 2 (core components), 3 (Home page), 4 (Services overview) and 5 (the five service pages) are done.
+Build steps 1 (setup, tokens, fonts, global styles), 2 (core components), 3 (Home page), 4 (Services overview), 5 (the five service pages) and 6 (Who We Serve, About, FAQs, Contact with the enquiry form) are done.
 
 > **Design tokens are placeholders.** Doc `02` (brand tokens) has not been supplied yet. Every colour, radius, shadow and type size in `app/globals.css` is marked `placeholder`. When `02` arrives, change the values there (and the motion values in `lib/motion.ts`). The token names stay the same, so no component needs to change.
 
@@ -26,6 +26,16 @@ Then open <http://localhost:3000>.
 | `npm run format` / `format:check` | Runs Prettier (it also sorts Tailwind classes) |
 
 Copy `.env.example` to `.env.local` before working on the enquiry form.
+
+### Enquiry form email (Resend)
+
+The Contact form sends each enquiry by email through [Resend](https://resend.com).
+
+- `RESEND_API_KEY`: your Resend key. Keep it in `.env.local` locally and in Vercel's environment variables in production. Never commit it.
+- `ENQUIRY_TO`: the inbox that receives enquiries.
+- `ENQUIRY_FROM`: the sender. Its domain must be verified in Resend first.
+
+Without a key, the form still works in `npm run dev`: it logs that an enquiry arrived and shows the success message. In a production build without a key it shows an error asking the visitor to call or email instead, so enquiries are never silently lost. The form also has a hidden spam trap and allows 5 submissions per connection every 10 minutes.
 
 ## Where things live
 
@@ -65,4 +75,6 @@ Search the code for `COPY: draft` and `TODO` to find them all.
 - **Stats:** "Clients served" and "Requests completed" show `[XXX]` until the client confirms real numbers (`content/home.ts`).
 - **Testimonials:** the quotes in `content/testimonials.ts` are drafts with `[Client name]` placeholders. **Do not launch with them.**
 - **FAQ answers, service card summaries and the hero body** are drafted in ARTH's voice and need the final copy from Figma.
+- **Who We Serve, About:** body copy, audience cards and values are drafted (`COPY: draft`). Visuals are icon placeholders until mascot poses or photos exist.
+- **Address:** the Contact page's "Visit us" card shows only "Bengaluru, Karnataka, India" until the full address (doc 03 §9) is added in `content/site.ts`.
 - **Service pages:** everything the spec marks "(Figma)" is drafted: the "What is it" text, document types, requirements, charges wording, step descriptions, short-page help cards and "How ARTH helps" wording. Charges never show fixed prices.
