@@ -13,6 +13,7 @@ export function MascotVisual({
   wave = false,
   priority = false,
   alt = "",
+  ratio = "home",
   className,
 }: {
   pose?: MascotPose;
@@ -22,6 +23,8 @@ export function MascotVisual({
   priority?: boolean;
   /** Decorative by default. */
   alt?: string;
+  /** Home hero is 980×420; service heroes are 980×400 (04). */
+  ratio?: "home" | "service";
   className?: string;
 }) {
   const main = mascotSrc(pose);
@@ -30,7 +33,8 @@ export function MascotVisual({
   return (
     <div
       className={cn(
-        "relative mx-auto aspect-[980/420] w-full max-w-hero overflow-hidden rounded-xl bg-alt",
+        "relative mx-auto w-full max-w-hero overflow-hidden rounded-xl bg-alt",
+        ratio === "home" ? "aspect-[980/420]" : "aspect-[980/400]",
         "max-sm:aspect-[4/3]",
         className,
       )}

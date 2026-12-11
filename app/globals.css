@@ -18,7 +18,7 @@
   /* ---- Brand palette (placeholder hex values) ---- */
   --color-forest: #1f3d2b; /* placeholder: main brand colour */
   --color-forest-deep: #16301f; /* placeholder: Forest ~6% darker, button hover */
-  --color-leaf: #3f7a4f; /* placeholder: Leaf Green, taglines */
+  --color-leaf: #356b44; /* placeholder: Leaf Green, taglines (≥4.5:1 on alt) */
   --color-spring: #8fd694; /* placeholder: Spring Green, accents, focus ring */
   --color-spring-deep: #7cc882; /* placeholder: Spring Green hover */
   --color-ivory: #faf7f0; /* placeholder: page base */
